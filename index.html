@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>弁当発注アプリ</title>
+<!-- やわらかく読みやすい丸ゴシック（読み込めない環境では、下のOS標準フォントに自動で切り替わります） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --main:#f0913f; --main-dark:#cc7328; --bg:#ffffff; --card:#ffffff;
@@ -93,6 +97,66 @@
     50% { opacity: 0.3; }
   }
   .monthly-table td, .monthly-table th{ white-space:nowrap; }
+  /* ===== フォント: 丸みのある読みやすい書体（未インストール時は順に代替） ===== */
+  :root{ --font:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo UI","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
+  body,button,input,select,textarea{font-family:var(--font);}
+  body{font-size:15px;line-height:1.6;letter-spacing:.02em;-webkit-font-smoothing:antialiased;}
+  table{font-size:14px;}
+  th{font-weight:700;}
+  .hint{font-size:13px;}
+  label{font-size:14px;}
+  nav button{font-size:15px;font-weight:500;}
+  nav button.active,button.primary,button.secondary{font-weight:700;}
+  select,input[type=date],input[type=text],input[type=number],input[type=time],input[type=file],input[type=month]{font-size:15px;}
+  /* ===== v2 見た目の刷新（導線・操作は変更なし。印刷用スタイルは下の@media printが優先される） ===== */
+  :root{ --line:#eceef2; --page:#f5f6f8; --ink:#2b2f36; }
+  body{background:var(--page);color:var(--ink);}
+  header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 24px;}
+  header h1{font-size:19px;color:var(--main-dark);letter-spacing:.5px;}
+  header .clock{color:var(--sub);opacity:1;}
+  nav{background:#fff;border-bottom:1px solid var(--line);padding:0 12px;}
+  nav button{padding:14px 22px;font-size:14px;}
+  main{max-width:980px;padding:22px 16px 60px;}
+  .card{border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(30,40,60,.05);padding:20px 22px;}
+  .card h2{font-size:17px;color:var(--ink);border-left:4px solid var(--main);padding-left:10px;margin-bottom:14px;}
+  select,input[type=date],input[type=text],input[type=number],input[type=time],input[type=file],input[type=month]{
+    border:1px solid #dfe2e8;border-radius:8px;padding:10px 12px;
+  }
+  select:focus,input:focus{outline:2px solid #ffd9b0;border-color:var(--main);}
+  button.primary{border-radius:8px;padding:12px 26px;box-shadow:0 2px 6px rgba(204,115,40,.25);}
+  button.primary:hover{background:var(--main-dark);}
+  button.secondary{border-radius:8px;padding:9px 16px;}
+  button.secondary:hover{background:#fff6ec;}
+  th{background:#fff7ee;color:#6a5a48;border-color:var(--line);}
+  td{border-color:var(--line);}
+  .table-scroll{border:1px solid var(--line);border-radius:12px;}
+  .hint{color:#8a8f98;line-height:1.6;}
+  /* 発注表 */
+  .order-table{border-collapse:separate;border-spacing:0;}
+  .order-table th,.order-table td{border:none;border-bottom:1px solid var(--line);padding:10px 12px;}
+  .order-table th{text-align:center;font-size:13px;}
+  .order-table th:first-child,.order-table td:first-child{text-align:left;padding-left:16px;}
+  .order-table tr:hover td{background:#fffaf4;}
+  .order-table td.datecell{white-space:nowrap;font-weight:bold;}
+  .order-table input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);cursor:pointer;}
+  .order-table input.calQtyInput{border-radius:6px;text-align:center;}
+  .order-table tr.is-selected td{background:#fff6ea;}
+  .order-table .row-holiday td{background:#f4f5f7;color:#9aa0a8;}
+  .order-table .row-today td{box-shadow:inset 0 2px 0 var(--main), inset 0 -2px 0 var(--main);}
+  .order-table .row-today.row-holiday td{background:#ece9e4;}
+  .pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:bold;}
+  .pill.ok{background:#e8f5eb;color:#2f7d3d;}
+  .pill.lock{background:#eceef1;color:#7b818b;}
+  .pill.off{background:#eceef1;color:#9aa0a8;}
+  #menuTip{display:none;position:fixed;z-index:9999;pointer-events:none;background:#2b2f36;color:#fff;border-radius:10px;padding:10px 14px;min-width:150px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px;line-height:1.6}
+  #menuTip .tt{font-weight:700;font-size:15px}
+  #menuTip .td{opacity:.7;font-size:12px;margin-bottom:4px}
+  #menuTip .tl{padding:1px 0;white-space:nowrap}
+  #menuTip .tl .mk{color:#ffc27a;margin-right:4px}
+  #menuTip .tl.mainhd{font-size:11px;opacity:.6;margin-top:4px}
+  
+  #menuTip .tl.none{opacity:.65;font-size:12px}
+  @media print{#menuTip{display:none !important}}
   @page{ size: A4; margin: 18mm; }
   @media print{
     header, nav, .no-print{display:none !important;}
@@ -621,10 +685,10 @@ function renderOrderTab(){
     <div class="card">
       <h2>発注</h2>
       <div class="table-scroll">
-      <table>
+      <table class="order-table">
         <tr>
           <th>日付</th><th>状態</th>
-          ${state.menu.map(m=>`<th>${m.name}<br><span class="hint" style="margin:0;">¥${priceForMenu(m)}</span></th>`).join("")}
+          ${state.menu.map(m=>`<th data-menu-id="${m.id}">${m.name}<br><span class="hint" style="margin:0;">¥${priceForMenu(m)}</span></th>`).join("")}
           <th>数量</th>
         </tr>
         ${dates.map(d=>{
@@ -646,21 +710,30 @@ function renderOrderTab(){
           if(nonOrderable){
             const label = holiday ? holiday : (blockedWd ? `${WEEKDAY_LABELS[dayOfWeek(d)]}曜休配` : "発注不可日");
             return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
-              <td>${fmtDateJP(d)}${todayMark}</td>
-              <td><span style="color:var(--sub);">休（${label}）</span></td>
-              <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : "発注不可"}</td>
+              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td><span class="pill off">休（${label}）</span></td>
+              <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : ""}</td>
+            </tr>`;
+          }
+          // 全メニューが休止の日（本人の発注もない場合）は「休」表示にする
+          const allMenusBlocked = state.menu.length > 0 && state.menu.every(m=> isMenuBlockedDate(m.id, d)) && !existing;
+          if(allMenusBlocked){
+            return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
+              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td><span class="pill off">休</span></td>
+              <td colspan="${state.menu.length+1}"></td>
             </tr>`;
           }
           if(locked){
             return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
-              <td>${fmtDateJP(d)}${todayMark}</td>
-              <td><span style="color:var(--lock);">締切済み</span></td>
-              <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : "（発注なし）"}</td>
+              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td><span class="pill lock">締切済み</span></td>
+              <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : ""}</td>
             </tr>`;
           }
-          return `<tr class="${todayCls.trim()}"${rowIdAttr}>
-            <td>${fmtDateJP(d)}${todayMark}${existingByAdmin ? ' <span class="hint" style="margin:0;color:var(--sub);">（代理登録）</span>' : ''}</td>
-            <td><span style="color:var(--ok);">受付中</span></td>
+          return `<tr class="${(todayCls.trim() + (existing ? " is-selected" : "")).trim()}"${rowIdAttr}>
+            <td class="datecell">${fmtDateJP(d)}${todayMark}${existingByAdmin ? ' <span class="hint" style="margin:0;color:var(--sub);">（代理登録）</span>' : ''}</td>
+            <td><span class="pill ok">受付中</span></td>
             ${state.menu.map(m=>{
               const menuBlocked = isMenuBlockedDate(m.id, d) && existing!==m.id;
               return `
@@ -685,8 +758,8 @@ function renderOrderTab(){
     <div class="card">
       <h2>${ymYear}年${Number(ymMonth)}月度の発注回数・金額（${Number(deductionYear)!==Number(ymYear) ? `${deductionYear}年` : ""}${Number(deductionMonth)}月給与天引き）</h2>
       <table>
-        <tr><th>発注数量</th><th>金額</th></tr>
-        <tr><td>${monthlyTotalQty}</td><td>¥${monthlyTotalAmount.toLocaleString()}</td></tr>
+        <tr><th style="text-align:right;">発注数量</th><th style="text-align:right;">金額</th></tr>
+        <tr><td style="text-align:right;">${monthlyTotalQty}</td><td style="text-align:right;">¥${monthlyTotalAmount.toLocaleString()}</td></tr>
       </table>
     </div>
   `;
@@ -2618,6 +2691,249 @@ async function boot(){
   });
 }
 boot();
+
+/* ===== マウスオーバーで当日の献立（おかず名のみ）を表示。管理メニューで登録した献立PDFから抽出 ===== */
+function parseMenuCalendarItems(rawItems){
+  const seen = new Set();
+  const items = [];
+  rawItems.forEach(it=>{
+    const s = (it.s||"").trim();
+    if(!s) return;
+    const key = s + "|" + Math.round(it.x*2) + "|" + Math.round(it.y*2);
+    if(seen.has(key)) return;
+    seen.add(key);
+    items.push({ s, x: it.x, y: it.y, fs: it.fs, w: it.w });
+  });
+
+  // 年月: 「2026」と、上部にある最も大きい数字（12 月）
+  let year = null, month = null;
+  const yItem = items.find(i=> /^20\d\d$/.test(i.s) && i.y < 120);
+  if(yItem) year = Number(yItem.s);
+  const mItem = items.filter(i=> /^\d{1,2}$/.test(i.s) && i.y < 120).sort((a,b)=> b.fs - a.fs)[0];
+  if(mItem && mItem.fs > 25) month = Number(mItem.s);
+
+  // 日付の数字（文字サイズが揃った1〜31の数字）をマスの基準点にする
+  const nums = items.filter(i=> /^\d{1,2}$/.test(i.s) && Number(i.s) >= 1 && Number(i.s) <= 31 && i.y > 100);
+  if(!nums.length) return { year, month, days: {} };
+  const fsCount = {};
+  nums.forEach(i=>{ const k = Math.round(i.fs*2)/2; fsCount[k] = (fsCount[k]||0)+1; });
+  const dayFs = Number(Object.keys(fsCount).sort((a,b)=> fsCount[b]-fsCount[a])[0]);
+  const anchors = nums.filter(i=> Math.abs(i.fs - dayFs) < 1.2).sort((a,b)=> a.y - b.y || a.x - b.x);
+
+  // 行（同じ高さの日付）にまとめる
+  const rows = [];
+  anchors.forEach(a=>{
+    const r = rows.find(r=> Math.abs(r.y - a.y) < 4);
+    if(r) r.cells.push(a); else rows.push({ y: a.y, cells: [a] });
+  });
+  rows.sort((a,b)=> a.y - b.y);
+  rows.forEach(r=> r.cells.sort((a,b)=> a.x - b.x));
+  const pitches = [];
+  rows.forEach(r=> r.cells.forEach((c,i)=>{ if(i>0) pitches.push(c.x - r.cells[i-1].x); }));
+  pitches.sort((a,b)=> a-b);
+  const pitch = pitches.length ? pitches[Math.floor(pitches.length/2)] : 94;
+
+  const days = {};
+  rows.forEach((r, ri)=>{
+    const yStart = r.y - 12;
+    const yEnd = ri + 1 < rows.length ? rows[ri+1].y - 12 : Infinity;
+    r.cells.forEach((c, ci)=>{
+      const x0 = c.x - 3;
+      const x1 = ci + 1 < r.cells.length ? r.cells[ci+1].x - 3 : c.x - 3 + pitch;
+      const inCell = items.filter(i=> i !== c && i.x >= x0 && i.x < x1 && i.y >= yStart && i.y < yEnd);
+      const dish = inCell.filter(i=> i.y > r.y + 10);
+      const head = inCell.filter(i=> i.y <= r.y + 10 && i.x > c.x + 6 && !/^[\d.]+$/.test(i.s) && !/^(kcal|g)$/i.test(i.s));
+      // 同じ高さの文字を1行にまとめる
+      dish.sort((a,b)=> a.y - b.y || a.x - b.x);
+      const lines = [];
+      dish.forEach(i=>{
+        const last = lines[lines.length-1];
+        if(last && Math.abs(last.y - i.y) < 2.2){ last.parts.push(i); }
+        else lines.push({ y: i.y, parts: [i] });
+      });
+      const texts = lines.map(l=> l.parts.sort((a,b)=> a.x - b.x).map(p=>p.s).join("").replace(/\s+/g," ").trim()).filter(Boolean);
+      const note = head.sort((a,b)=> a.x - b.x).map(p=>p.s).join("").trim();
+      days[Number(c.s)] = { lines: texts, note };
+    });
+  });
+  return { year, month, days };
+}
+
+// 玉子屋の左枠（メインメニュー）: x62〜300・文字サイズ13以上の行を拾う（ごはん・人気表示・短いソース名は除く）
+function listMainOf(items, top, bot){
+  const cand = items.filter(i=> i.x >= 62 && i.x < 300 && i.fs >= 13 && i.y >= top && i.y < bot).sort((p,q)=> p.y-q.y || p.x-q.x);
+  const lines = [];
+  cand.forEach(i=>{ const l = lines[lines.length-1]; if(l && Math.abs(l.y - i.y) < 4) l.parts.push(i); else lines.push({ y: i.y, parts: [i] }); });
+  return lines.map(l=>{
+    l.parts.sort((a,b)=> a.x-b.x);
+    let t = "", end = null;
+    l.parts.forEach(p=>{ const s = p.s.trim(); if(!s) return; t += (end !== null && p.x - end >= 6 ? " " : "") + s; end = p.x + p.w; });
+    if(t.includes("(") && !t.includes(")")) t += ")";
+    return t.replace(/([^\x00-\x7F]) (?=[^\x00-\x7F])/g, "$1").trim();
+  }).filter(t=> t && !/ごはん|ご飯|人気|メニュー！/.test(t) && !/^xmas$/i.test(t) && !(/ソース$/.test(t) && t.length <= 10));
+}
+// 一覧形式（玉子屋）の献立PDF用: 左端の「日付＋(曜日)」を基準に、中央のおかず列(x300〜490)を日ごとに取り出す
+function parseListMenuPages(pages){
+  const num = s=> Number(String(s).replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));
+  const isNum = s=> /^[0-9０-９]{1,2}$/.test(s);
+  let year = null, month = null, prevDay = 0;
+  const byDate = {}, mainByDate = {};
+  pages.forEach(raw=>{
+    const items = raw.map(i=>({ s: String(i.s||""), x: i.x, y: i.y, w: i.w||0, fs: i.fs||0 })).filter(i=> i.s.trim());
+    if(year === null){
+      const head = items.filter(i=> i.y < 80).sort((a,b)=> a.x-b.x).map(i=> i.s).join("");
+      const m = head.match(/(20\d\d)\s*年/); if(m) year = Number(m[1]);
+    }
+    const labels = items.filter(i=> i.x < 35 && i.y > 80 && isNum(i.s) && items.some(j=> j.s === "月" && j.x < 40 && Math.abs(j.y - i.y - 12) < 8)).sort((a,b)=> a.y-b.y);
+    if(month === null && labels.length) month = num(labels[0].s);
+    const anchors = items.filter(i=> i.x >= 35 && i.x <= 60 && i.y > 80 && i.y < 690 && isNum(i.s) && items.some(j=> j.x < 70 && j.y > i.y && j.y - i.y < 30 && /^[月火水木金土日]$/.test(j.s))).sort((a,b)=> a.y-b.y);
+    anchors.forEach((a, k)=>{
+      const day = num(a.s);
+      if(prevDay && day < prevDay){ month = month % 12 + 1; if(month === 1) year++; }
+      prevDay = day;
+      const top = k === 0 ? 80 : (anchors[k-1].y + a.y) / 2;
+      const bot = k === anchors.length-1 ? a.y + 45 : (a.y + anchors[k+1].y) / 2;
+      const cand = items.filter(i=> i.x >= 300 && i.x < 490 && i.y >= top && i.y < bot).sort((p,q)=> Math.round(p.y/3)-Math.round(q.y/3) || p.x-q.x);
+      let dishes = [];
+      cand.forEach(i=>{
+        const prev = cand[cand.indexOf(i)-1];
+        if(prev && dishes.length && Math.abs(prev.y - i.y) < 2.5 && i.x - (prev.x + prev.w) < 3) dishes[dishes.length-1] += i.s.trim();
+        else dishes.push(i.s.trim());
+      });
+      dishes = dishes.filter(t=> t && !/^[()（）\s]+$/.test(t));
+      let mains = listMainOf(items, top, bot);
+      if(dishes.some(t=> /。|営業|休|から/.test(t))){ dishes = []; mains = []; } // 年末年始のお知らせ等
+      const key = `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+      byDate[key] = dishes; mainByDate[key] = mains;
+    });
+  });
+  return { byDate, mainByDate };
+}
+
+(function(){
+  const PDFJS_VER = "3.11.174";
+  const tip = document.createElement("div");
+  tip.id = "menuTip";
+  document.body.appendChild(tip);
+  const esc = s=> String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const cache = {}; // "menuId|ym" -> Promise<{year,month,days}|null>
+  let pdfjsPromise = null;
+
+  function loadPdfjs(){
+    if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if(pdfjsPromise) return pdfjsPromise;
+    pdfjsPromise = new Promise((res, rej)=>{
+      const sc = document.createElement("script");
+      sc.src = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VER}/pdf.min.js`;
+      sc.onload = ()=>{
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VER}/pdf.worker.min.js`;
+        res(window.pdfjsLib);
+      };
+      sc.onerror = ()=>{ pdfjsPromise = null; rej(new Error("pdf.js load failed")); };
+      document.head.appendChild(sc);
+    });
+    return pdfjsPromise;
+  }
+
+  // おかず名の行だけに整える（注記・フッターを除く）
+  function cleanDay(d){
+    if(!d) return [];
+    if(/休/.test(d.note||"")) return [];
+    const out = [];
+    for(const t of d.lines){
+      if(t.length > 26) break;
+      if(/^[\d.,\s]*(kcal|g|塩分|エネルギー)?[\d.,\s]*$/i.test(t)) continue;
+      out.push(t);
+    }
+    return out;
+  }
+
+  async function extract(menuId, ym){
+    const rows = await sbRpc("rpc_get_menu_pdf", {p_token: session.token, p_ym: ym, p_menu_id: menuId});
+    if(!rows || !rows.length) return null;
+    const bin = atob(rows[0].pdf_data);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    const lib = await loadPdfjs();
+    const pdf = await lib.getDocument({data: bytes, cMapUrl: `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VER}/cmaps/`, cMapPacked: true}).promise;
+    const menuName = ((state.menu||[]).find(x=>String(x.id)===String(menuId))||{}).name || "";
+    const readPage = async n=>{
+      const page = await pdf.getPage(n);
+      const vp = page.getViewport({scale: 1});
+      const tc = await page.getTextContent();
+      return tc.items.map(it=>({ s: it.str, x: it.transform[4], y: vp.height - it.transform[5], fs: Math.hypot(it.transform[0], it.transform[1]), w: it.width }));
+    };
+    if(menuName.includes("玉子屋")){
+      const pages = [];
+      for(let n=1;n<=pdf.numPages;n++) pages.push(await readPage(n));
+      return parseListMenuPages(pages);
+    }
+    const parsed = parseMenuCalendarItems(await readPage(1));
+    const byDate = {};
+    Object.keys(parsed.days).forEach(d=>{
+      if(parsed.year && parsed.month) byDate[`${parsed.year}-${String(parsed.month).padStart(2,"0")}-${String(d).padStart(2,"0")}`] = cleanDay(parsed.days[d]);
+    });
+    return { byDate, mainByDate: {} };
+  }
+
+  function getParsed(menuId, ym){
+    const k = menuId + "|" + ym;
+    if(!cache[k]) cache[k] = extract(menuId, ym).catch(()=>null);
+    return cache[k];
+  }
+
+  function head(menuId, date){
+    const m = (state.menu||[]).find(x=>String(x.id)===String(menuId));
+    return m ? `<div class="tt">${esc(m.name)}</div>` + (date ? `<div class="td">${esc(fmtDateJP(date))}</div>` : "") : "";
+  }
+
+  async function bodyFor(menuId, date){
+    if(!date) return "";
+    const has = (state.menuPdfsForMonth||[]).some(p=> String(p.menu_id)===String(menuId));
+    if(!has) return `<div class="tl none">献立PDF未登録</div>`;
+    const parsed = await getParsed(menuId, calendarYearMonth);
+    if(!parsed) return `<div class="tl none">献立を読み取れませんでした</div>`;
+    const keys = Object.keys(parsed.byDate).sort();
+    if(!keys.length || date < keys[0] || date > keys[keys.length-1]) return `<div class="tl none">この日は献立PDFの対象外です</div>`;
+    const lines = parsed.byDate[date] || [];
+    const mains = (parsed.mainByDate && parsed.mainByDate[date]) || [];
+    if(!lines.length && !mains.length) return `<div class="tl none">この日の献立はありません</div>`;
+    const mainHtml = mains.length ? mains.map(t=>`<div class="tl main"><span class="mk">＊</span>${esc(t)}</div>`).join("") : "";
+    return mainHtml + lines.map(t=>`<div class="tl"><span class="mk">＊</span>${esc(t)}</div>`).join("");
+  }
+
+  function place(e){
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 16;
+    if(x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+    if(y + h > window.innerHeight - 8) y = e.clientY - h - 12;
+    tip.style.left = Math.max(4,x) + "px"; tip.style.top = Math.max(4,y) + "px";
+  }
+
+  let curKey = "";
+  document.addEventListener("mouseover", async e=>{
+    const td = e.target.closest && e.target.closest("td.checkbox-col");
+    const cb = td && td.querySelector(".calCheckbox");
+    const th = e.target.closest && e.target.closest(".order-table th[data-menu-id]");
+    let menuId = null, date = "";
+    if(cb){ menuId = cb.dataset.menu; date = cb.dataset.date; }
+    else if(th){ menuId = th.dataset.menuId; }
+    const hd = menuId ? head(menuId, date) : "";
+    if(!hd){ curKey = ""; tip.style.display = "none"; return; }
+    const key = menuId + "|" + date;
+    if(key === curKey && tip.style.display === "block") return;
+    curKey = key;
+    const ev = {clientX: e.clientX, clientY: e.clientY};
+    tip.innerHTML = hd + (date ? `<div class="tl none">読み込み中…</div>` : "");
+    tip.style.display = "block"; place(ev);
+    if(date){
+      const body = await bodyFor(menuId, date);
+      if(curKey === key){ tip.innerHTML = hd + body; place(ev); }
+    }
+  });
+  document.addEventListener("mousemove", e=>{ if(tip.style.display==="block") place(e); });
+  document.addEventListener("mouseout", e=>{ if(!e.relatedTarget){ tip.style.display = "none"; curKey = ""; } });
+})();
 </script>
 </body>
 </html>
