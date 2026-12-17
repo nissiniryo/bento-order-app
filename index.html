@@ -156,6 +156,30 @@
   #menuTip .tl.mainhd{font-size:11px;opacity:.6;margin-top:4px}
   
   #menuTip .tl.none{opacity:.65;font-size:12px}
+  /* ===== スマホ表示: 発注表を横スクロールなしで画面幅に収める ===== */
+  .d-short{display:none}
+  @media (max-width: 640px){
+    main{padding:8px !important}
+    .card{padding:12px !important}
+    .table-scroll{max-height:none;overflow:visible;border-radius:10px}
+    .table-scroll th{position:static}
+    .order-table{width:100%;table-layout:auto}
+    .order-table th,.order-table td{padding:7px 3px;font-size:12px}
+    .order-table th:first-child,.order-table td:first-child{padding-left:6px}
+    .order-table th{font-size:11px;line-height:1.3;word-break:break-all}
+    .order-table th .hint{font-size:10px}
+    .d-long{display:none}
+    .d-short{display:inline}
+    .order-table .d-short small{font-size:10px;font-weight:normal;margin-left:1px}
+    .order-table td.datecell{font-size:13px}
+    .order-table .today-badge{display:block;width:max-content;margin:2px 0 0;font-size:9px;padding:0 5px}
+    .order-table .proxy-mark{display:block;font-size:9px}
+    .order-table .pill{font-size:10px;padding:2px 6px;white-space:normal;line-height:1.3}
+    .order-table input[type=checkbox]{width:22px;height:22px}
+    .order-table input.calQtyInput{width:36px !important;padding:3px 0 !important;font-size:13px}
+    .order-table td.checkbox-col{width:auto !important;padding-left:2px;padding-right:2px}
+    .order-table td[colspan]{font-size:11px}
+  }
   @media print{#menuTip{display:none !important}}
   @page{ size: A4; margin: 18mm; }
   @media print{
@@ -435,6 +459,12 @@ function todayStr(){
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
+// 発注表の日付セル: PCは「12月7日(月)」、スマホは「12/7(月)」で表示
+function dateCellHtml(dateStr){
+  const d = new Date(dateStr+"T00:00:00");
+  const w = ["日","月","火","水","木","金","土"][d.getDay()];
+  return `<span class="d-long">${fmtDateJP(dateStr)}</span><span class="d-short">${d.getMonth()+1}/${d.getDate()}<small>(${w})</small></span>`;
+}
 function fmtDateJP(dateStr){
   const d = new Date(dateStr+"T00:00:00");
   const days = ["日","月","火","水","木","金","土"];
@@ -710,7 +740,7 @@ function renderOrderTab(){
           if(nonOrderable){
             const label = holiday ? holiday : (blockedWd ? `${WEEKDAY_LABELS[dayOfWeek(d)]}曜休配` : "発注不可日");
             return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
-              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td class="datecell">${dateCellHtml(d)}${todayMark}</td>
               <td><span class="pill off">休（${label}）</span></td>
               <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : ""}</td>
             </tr>`;
@@ -719,20 +749,20 @@ function renderOrderTab(){
           const allMenusBlocked = state.menu.length > 0 && state.menu.every(m=> isMenuBlockedDate(m.id, d)) && !existing;
           if(allMenusBlocked){
             return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
-              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td class="datecell">${dateCellHtml(d)}${todayMark}</td>
               <td><span class="pill off">休</span></td>
               <td colspan="${state.menu.length+1}"></td>
             </tr>`;
           }
           if(locked){
             return `<tr class="row-holiday${todayCls}"${rowIdAttr}>
-              <td class="datecell">${fmtDateJP(d)}${todayMark}</td>
+              <td class="datecell">${dateCellHtml(d)}${todayMark}</td>
               <td><span class="pill lock">締切済み</span></td>
               <td colspan="${state.menu.length+1}">${existingLabelHtml ? existingLabelHtml : ""}</td>
             </tr>`;
           }
           return `<tr class="${(todayCls.trim() + (existing ? " is-selected" : "")).trim()}"${rowIdAttr}>
-            <td class="datecell">${fmtDateJP(d)}${todayMark}${existingByAdmin ? ' <span class="hint" style="margin:0;color:var(--sub);">（代理登録）</span>' : ''}</td>
+            <td class="datecell">${dateCellHtml(d)}${todayMark}${existingByAdmin ? ' <span class="hint proxy-mark" style="margin:0;color:var(--sub);">（代理登録）</span>' : ''}</td>
             <td><span class="pill ok">受付中</span></td>
             ${state.menu.map(m=>{
               const menuBlocked = isMenuBlockedDate(m.id, d) && existing!==m.id;
